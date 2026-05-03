@@ -1,0 +1,18 @@
+[package]
+name = "langchain"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+readme = "README.md"
+
+[features]
+default = ["text-splitters"]
+text-splitters = ["dep:langchain-text-splitters"]
+
+[dependencies]
+langchain-core.workspace = true
+langchain-text-splitters = { workspace = true, optional = true }

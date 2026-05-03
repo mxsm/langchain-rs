@@ -1,0 +1,36 @@
+# Rust build output
+/target/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Editor and IDE state
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and local diagnostics
+*.log
+*.trace
+
+# Coverage and profiling artifacts
+/coverage/
+/tarpaulin-report.html
+*.profraw
+*.profdata
+
+# Temporary files
+/tmp/
+/temp/

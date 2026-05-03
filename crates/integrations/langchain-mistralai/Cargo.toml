@@ -1,0 +1,16 @@
+[package]
+name = "langchain-mistralai"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+
+[dependencies]
+langchain-core.workspace = true
+langchain-openai.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

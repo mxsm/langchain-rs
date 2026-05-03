@@ -1,0 +1,119 @@
+name: Bug report
+description: Report a reproducible defect in langchain-rs.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please include enough detail for maintainers
+        to reproduce the issue without external secrets or private data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+      placeholder: Describe the observed behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide a minimal reproducible example, command, or test.
+      placeholder: |
+        Steps:
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include relevant error output.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - langchain-core
+        - langchain
+        - langchain-classic
+        - langchain-text-splitters
+        - langchain-standard-tests
+        - langchain-model-profiles
+        - langchain-openai
+        - langchain-anthropic
+        - langchain-ollama
+        - langchain-deepseek
+        - langchain-groq
+        - langchain-mistralai
+        - langchain-qdrant
+        - langchain-xai
+        - examples
+        - docs
+        - build or CI
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: langchain-rs version or commit
+      placeholder: 0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: rust
+    attributes:
+      label: Rust version
+      placeholder: Output of rustc --version
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, architecture, provider, local services, and relevant feature flags.
+      placeholder: |
+        OS:
+        Architecture:
+        Provider or service:
+        Feature flags:
+    validations:
+      required: false
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation commands
+      description: Paste the commands you ran and the result.
+      placeholder: |
+        cargo fmt --all
+        cargo check --workspace
+        cargo test --workspace
+        cargo clippy --workspace --all-targets -- -D warnings
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checks
+      options:
+        - label: I did not include API keys, tokens, secrets, or private endpoint credentials.
+          required: true
+        - label: I searched existing issues before opening this one.
+          required: true

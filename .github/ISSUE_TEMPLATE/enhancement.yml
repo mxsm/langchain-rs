@@ -1,0 +1,91 @@
+name: Enhancement
+description: Suggest an improvement to an existing feature, API, or behavior.
+title: "enhancement: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to propose improvements to **existing** functionality.
+        For brand-new capabilities or providers, use the **Feature request** template instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which crate or module does this improvement target?
+      multiple: true
+      options:
+        - langchain-core
+        - langchain
+        - langchain-classic
+        - langchain-text-splitters
+        - langchain-standard-tests
+        - langchain-model-profiles
+        - langchain-openai
+        - langchain-anthropic
+        - langchain-ollama
+        - langchain-deepseek
+        - langchain-groq
+        - langchain-mistralai
+        - langchain-qdrant
+        - langchain-xai
+        - examples
+        - docs
+        - build or CI
+    validations:
+      required: true
+  - type: textarea
+    id: current_behavior
+    attributes:
+      label: Current behavior
+      description: Describe how the existing API or feature currently works.
+      placeholder: Today, calling `X` requires ...
+    validations:
+      required: true
+  - type: textarea
+    id: desired_behavior
+    attributes:
+      label: Desired behavior
+      description: Describe what the improved behavior or API should look like.
+      placeholder: |
+        After this enhancement, users should be able to ...
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why is this improvement valuable? What pain point does it address?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Did you consider other approaches? Why is this the best path?
+    validations:
+      required: false
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Breaking change?
+      description: Would this change break existing user code?
+      options:
+        - "No — fully backward-compatible"
+        - "Soft — deprecates existing API but keeps it working"
+        - "Yes — requires a migration or semver bump"
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This does not introduce async-trait or #[async_trait].
+          required: true
+        - label: This does not hardcode API keys, tokens, endpoints, or secrets.
+          required: true
+        - label: I searched existing issues and PRs before opening this one.
+          required: true

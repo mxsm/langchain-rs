@@ -1,0 +1,68 @@
+name: Feature request
+description: Propose a new capability, provider, or API.
+title: "feat: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user need or migration gap does this solve?
+      placeholder: Describe the missing capability.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the proposed Rust-native API or behavior.
+      placeholder: Include code snippets when useful.
+      render: rust
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - core abstractions
+        - runnables
+        - messages
+        - prompts
+        - output parsers
+        - chat models
+        - embeddings
+        - retrievers
+        - vector stores
+        - tools
+        - agents
+        - callbacks
+        - streaming
+        - text splitters
+        - provider integration
+        - Qdrant
+        - documentation
+        - examples
+        - tests
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other API shapes or designs did you consider?
+    validations:
+      required: false
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This can be implemented without adding async-trait or #[async_trait].
+          required: true
+        - label: This does not require hardcoded API keys, tokens, endpoints, or secrets.
+          required: true
+        - label: Network tests can be ignored or gated by environment variables.
+          required: false

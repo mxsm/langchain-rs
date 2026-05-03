@@ -1,0 +1,40 @@
+name: Documentation issue
+description: Report missing, stale, or unclear documentation.
+title: "docs: "
+labels:
+  - documentation
+body:
+  - type: dropdown
+    id: doc_area
+    attributes:
+      label: Documentation area
+      options:
+        - README
+        - crate README
+        - docs
+        - examples
+        - rustdoc
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: Issue
+      description: What is missing, stale, confusing, or incorrect?
+    validations:
+      required: true
+  - type: textarea
+    id: suggested_change
+    attributes:
+      label: Suggested change
+      description: Suggest wording or examples if you have a concrete fix in mind.
+    validations:
+      required: false
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+      placeholder: README.md, docs/async-traits.md, crates/.../README.md
+    validations:
+      required: false
