@@ -1,12 +1,18 @@
 [package]
 name = "langchain-standard-tests"
 version = "0.1.0"
+description = "Shared provider conformance test helpers for langchain-rs crates."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 documentation.workspace = true
+readme = "README.md"
 
 [dependencies]
+futures-util.workspace = true
 langchain-core.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
