@@ -73,9 +73,9 @@ body:
       label: Breaking change?
       description: Would this change break existing user code?
       options:
-        - "No — fully backward-compatible"
-        - "Soft — deprecates existing API but keeps it working"
-        - "Yes — requires a migration or semver bump"
+        - "No - fully backward-compatible"
+        - "Soft - deprecates existing API but keeps it working"
+        - "Yes - requires a migration or semver bump"
     validations:
       required: true
   - type: checkboxes

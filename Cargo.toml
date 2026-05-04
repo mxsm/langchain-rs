@@ -20,6 +20,7 @@ members = [
 [package]
 name = "langchain-rs"
 version = "0.1.0"
+description = "Rust-native LangChain implementation built with Tokio and native async traits."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -30,7 +31,7 @@ readme.workspace = true
 
 [dependencies]
 futures-util.workspace = true
-langchain = { path = "crates/langchain" }
+langchain = { path = "crates/langchain", version = "0.1.0" }
 langchain-core.workspace = true
 langchain-text-splitters.workspace = true
 schemars.workspace = true
@@ -47,6 +48,8 @@ repository = "https://github.com/langchain-rs/langchain-rs"
 homepage = "https://github.com/langchain-rs/langchain-rs"
 documentation = "https://docs.rs/langchain"
 readme = "README.md"
+keywords = ["langchain", "llm", "tokio", "async"]
+categories = ["asynchronous", "api-bindings"]
 
 [workspace.dependencies]
 tokio = { version = "1", features = ["full"] }
@@ -67,6 +70,6 @@ url = "2"
 bytes = "1"
 pin-project-lite = "0.2"
 
-langchain-core = { path = "crates/langchain-core" }
-langchain-text-splitters = { path = "crates/langchain-text-splitters" }
-langchain-openai = { path = "crates/integrations/langchain-openai" }
+langchain-core = { path = "crates/langchain-core", version = "0.1.0" }
+langchain-text-splitters = { path = "crates/langchain-text-splitters", version = "0.1.0" }
+langchain-openai = { path = "crates/integrations/langchain-openai", version = "0.1.0" }

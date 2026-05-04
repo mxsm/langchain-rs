@@ -1,0 +1,76 @@
+name: Package
+
+on:
+  pull_request:
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "crates/**"
+      - "examples/**"
+      - "src/**"
+      - "README.md"
+      - "LICENSE"
+      - ".github/workflows/package.yml"
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  package-list:
+    name: cargo package --list -p ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - langchain-core
+          - langchain
+          - langchain-text-splitters
+          - langchain-classic
+          - langchain-standard-tests
+          - langchain-model-profiles
+          - langchain-openai
+          - langchain-anthropic
+          - langchain-ollama
+          - langchain-deepseek
+          - langchain-groq
+          - langchain-mistralai
+          - langchain-qdrant
+          - langchain-xai
+          - langchain-rs
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check packaged files
+        run: cargo package -p ${{ matrix.package }} --list
+
+  package-foundations:
+    name: cargo package -p ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - langchain-core
+          - langchain-model-profiles
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Package independent crate
+        run: cargo package -p ${{ matrix.package }}

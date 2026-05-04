@@ -1,5 +1,8 @@
 # langchain-rs
 
+[![CI](https://github.com/langchain-rs/langchain-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/langchain-rs/langchain-rs/actions/workflows/ci.yml)
+[![Package](https://github.com/langchain-rs/langchain-rs/actions/workflows/package.yml/badge.svg)](https://github.com/langchain-rs/langchain-rs/actions/workflows/package.yml)
+
 ![langchain-rs](resources/langchain-rs.png)
 
 Rust 2024 implementation of LangChain concepts, built with Tokio and standard
@@ -26,7 +29,8 @@ The workspace currently includes:
   APIs.
 - `langchain-text-splitters`: character, recursive character, token, and
   document splitting utilities.
-- `langchain-standard-tests`: shared standard-test boundary.
+- `langchain-standard-tests`: reusable contract helpers for chat models,
+  streaming, embeddings, retrievers, and vector stores.
 - `langchain-model-profiles`: minimal model profile data types.
 - Provider crates for OpenAI, Anthropic, Ollama, DeepSeek, Groq, Mistral AI,
   Qdrant, and xAI.
@@ -516,6 +520,9 @@ Common provider test environment variables:
 - `QDRANT_URL`
 - `QDRANT_API_KEY`
 
+Release and packaging checks are documented in `docs/release.md`. Notable
+changes are recorded in `CHANGELOG.md`.
+
 ## Migration Notes
 
 The migration is organized by phases in `migration/`:
@@ -527,6 +534,11 @@ The migration is organized by phases in `migration/`:
   splitters, vector stores, provider integrations, tools, agents, callbacks,
   streaming parsers, Qdrant collection/filter/query support, and provider
   callback parity.
+- `migration/python_alignment_audit.md` records the current Python alignment
+  status. The project is concept-aligned with key LangChain Python packages,
+  but it is not full Python package parity.
+- `docs/release.md` records the release checklist, package dry-run commands,
+  provider test gating, and publish order.
 
 ## Current Limitations
 
@@ -543,7 +555,7 @@ The migration is organized by phases in `migration/`:
 - More text splitters and tokenizer-backed splitters.
 - Conversational memory primitives.
 - More complete agent orchestration.
-- Expanded standard tests for provider crates.
+- Broader provider use of `langchain-standard-tests` contract helpers.
 - Additional vector store integrations.
 
 ## License

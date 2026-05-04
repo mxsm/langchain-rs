@@ -1,6 +1,7 @@
 [package]
 name = "langchain-core"
 version = "0.1.0"
+description = "Core traits, messages, prompts, callbacks, tools, and vector store abstractions for langchain-rs."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust workspace
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        run: |
+          rustup toolchain install stable --component rustfmt --component clippy
+          rustup default stable
+          rustc --version
+          cargo --version
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Check workspace
+        run: cargo check --workspace
+
+      - name: Test workspace
+        run: cargo test --workspace
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Verify async-trait is absent
+        run: |
+          set +e
+          cargo tree --workspace -i async-trait 2>&1 | tee cargo-tree-async-trait.log
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "::error::async-trait must not be present in the workspace dependency graph"
+            exit 1
+          fi
+          if ! grep -q "did not match any packages" cargo-tree-async-trait.log; then
+            echo "::error::cargo tree failed for an unexpected reason"
+            exit "$status"
+          fi
+          echo "async-trait is not present in the workspace dependency graph"
+
+      - name: Scan prohibited source patterns
+        run: |
+          if grep -RInE \
+            --include='*.rs' \
+            --include='*.toml' \
+            --exclude-dir=target \
+            'async-trait|#\[async_trait\]|todo!\(|unimplemented!\(|unsafe|\.unwrap\(|\.expect\(' \
+            .; then
+            echo "::error::Prohibited source pattern found"
+            exit 1
+          fi
+          echo "No prohibited source patterns found"

@@ -1,12 +1,14 @@
 [package]
 name = "langchain-groq"
 version = "0.1.0"
+description = "Groq OpenAI-compatible chat wrapper for langchain-rs."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 documentation.workspace = true
+readme = "README.md"
 
 [dependencies]
 langchain-core.workspace = true
